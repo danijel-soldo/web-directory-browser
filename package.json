@@ -1,0 +1,33 @@
+{
+  "name": "file-explorer",
+  "version": "1.0.0",
+  "description": "A futuristic web-based file system explorer with dynamic navigation",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "container:run": "./scripts/run-container.sh",
+    "container:stop": "./scripts/stop-container.sh",
+    "setup:podman": "./scripts/setup-podman.sh"
+  },
+  "keywords": [
+    "file-explorer",
+    "web-interface",
+    "file-manager",
+    "nodejs",
+    "podman",
+    "docker"
+  ],
+  "author": "File Explorer Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

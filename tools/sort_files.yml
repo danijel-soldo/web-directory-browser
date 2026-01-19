@@ -1,0 +1,33 @@
+---
+- name: Sort files in folder by alphabetic order
+  hosts: localhost
+  gather_facts: false
+  vars:
+    target_folder: "."  # Change this to your target folder
+    
+  tasks:
+    - name: Check if target folder exists
+      ansible.builtin.stat:
+        path: "{{ target_folder }}"
+      register: folder_check
+      
+    - name: Fail if folder doesn't exist
+      ansible.builtin.fail:
+        msg: "Error: '{{ target_folder }}' is not a valid directory"
+      when: not folder_check.stat.isdir
+      
+    - name: Find all files in target folder
+      ansible.builtin.find:
+        path: "{{ target_folder }}"
+        file_type: file
+        recurse: false
+      register: files_found
+      
+    - name: Display sorted files
+      ansible.builtin.debug:
+        msg: "{{ item.path }}"
+      loop: "{{ files_found.files | sort(attribute='path') }}"
+      
+    - name: Display total file count
+      ansible.builtin.debug:
+        msg: "Total files: {{ files_found.files | length }}"

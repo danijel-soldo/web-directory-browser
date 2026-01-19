@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Directory Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">FILE SYSTEM EXPLORER</h1>
+            <div class="status-bar">
+                <span id="file-count">Loading...</span>
+                <span id="current-path">~/</span>
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <div class="navigation-bar">
+                <button id="back-btn" class="back-btn hidden">← BACK</button>
+                <div class="breadcrumb" id="breadcrumb">
+                    <span class="breadcrumb-item active">Home</span>
+                </div>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search files..." class="search-input">
+                <button id="refresh-btn" class="refresh-btn">⟳ REFRESH</button>
+            </div>
+            
+            <div class="file-grid" id="file-grid">
+                <div class="loading">Scanning home directory...</div>
+            </div>
+        </main>
+        
+        <footer class="footer">
+            <div class="stats">
+                <span id="total-files">0 files</span>
+                <span id="total-dirs">0 directories</span>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
